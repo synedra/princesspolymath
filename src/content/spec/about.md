@@ -39,7 +39,7 @@ I have worked with many embedding and LLMs, including OpenAI, HuggingFace, GPT a
   - [Irresistible](https://blog.tekmi.nl/in-depth-review-of-irresistible-apis-designing-web-apis-that-developers-will-love) [APIs](https://www.manning.com/books/irresistible-apis), published by Manning
   - Several [LinkedIn Learning](https://www.linkedin.com/learning/instructors/kirsten-hunter) courses   
     Including Intro to Vector Search and GenAI
-  - [The Intersect](http://intersect youtube kirsten hunter) - a graph-ish Netflix iOS app
+  - [The Intersect](https://theintersect.netlify.app) - a graph-ish Netflix iOS app
 
 ## Technology
 
