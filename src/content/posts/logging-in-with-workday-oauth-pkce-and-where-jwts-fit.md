@@ -2,6 +2,7 @@
 title: "Logging In with Workday: OAuth, PKCE, and Where JWTs Fit"
 published: 2026-12-05
 description: "OAuth 2.0 · PKCE · Workday Extend I have a side project called The Intersect. It helps you find movies, TV shows and board games by stacking filters on top…"
+image: "../../assets/images/workday-oauth-hero.png"
 tags: []
 category: "Blog"
 draft: false
