@@ -9,7 +9,7 @@ import { LinkPreset } from "./types/config";
 
 export const siteConfig: SiteConfig = {
 	title: "Princess Polymath",
-	subtitle: "I know lots of things...",
+	subtitle: "I know lots of things",
 	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
 		hue: 285, // Default hue for the theme color, from 0 to 360. e.g. red: 0, teal: 200, cyan: 250, pink: 345
@@ -46,25 +46,32 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.About,
 		{
 			name: "GitHub",
-			url: "https://github.com/saicaca/fuwari", // Internal links should not include the base path, as it is automatically added
+			url: "https://github.com/synedra", // Internal links should not include the base path, as it is automatically added
 			external: true, // Show an external link icon and will open in a new tab
 		},
 	],
 };
 
 export const profileConfig: ProfileConfig = {
-  avatar: "assets/images/avatar.png",
-  name: "Kirsten Hunter",
-  bio: "Developer experience champion. I know lots of things.",
-  links: [
-    { name: "Twitter",   icon: "fa6-brands:twitter",   url: "https://twitter.com/synedra" },
-    { name: "GitHub",   icon: "fa6-brands:github",   url: "https://github.com/synedra" },
-    { name: "LinkedIn", icon: "fa6-brands:linkedin", url: "https://www.linkedin.com/in/synedra" },
-  ],
+	avatar: "assets/images/avatar.png", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+	name: "Kirsten Hunter",
+	bio: "Developer experience champion. I know lots of things.",
+	links: [
+		{
+			name: "GitHub",
+			icon: "fa6-brands:github", // Visit https://icones.js.org/ for icon codes
+			url: "https://github.com/synedra",
+		},
+		{
+			name: "LinkedIn",
+			icon: "fa6-brands:linkedin",
+			url: "https://www.linkedin.com/in/synedra",
+		},
+	],
 };
 
 export const licenseConfig: LicenseConfig = {
-	enable: true,
+	enable: false, // Turn on to show a license on each post (pick the license you want below)
 	name: "CC BY-NC-SA 4.0",
 	url: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
 };
