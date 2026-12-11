@@ -267,8 +267,9 @@ export const experience: Role[] = [
 		title: "Senior Developer Advocate",
 		dates: "2025 – 2026",
 		bullets: [
-			"One of the first developer relations hires for Flowise.",
-			"Built sample integrations and content for Workday developers.",
+			"One of the first developer relations hires at Workday to work with the Flowise product (now shuttered).",
+			"Created multiple agents to demonstrate functionality for developers.",
+			"Created tutorials and other training content.",
 		],
 		samples: [
 			{ label: "The Intersect", url: `${PORTFOLIO_URL}#the-intersect` },
