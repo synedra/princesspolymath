@@ -1,7 +1,12 @@
 ---
-
 import { getEntry, render } from "astro:content";
 import Markdown from "@components/misc/Markdown.astro";
+import { Icon } from "astro-icon/components";
+import MarkdownIt from "markdown-it";
+import CtaButton from "../components/career/CtaButton.astro";
+import Hero from "../components/career/Hero.astro";
+import SectionHeading from "../components/career/SectionHeading.astro";
+import { PORTFOLIO_URL, RESUME_URL } from "../data/career";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
@@ -13,13 +18,61 @@ if (!aboutPost) {
 }
 
 const { Content } = await render(aboutPost);
+const { title, tagline, highlights, testimonials } = aboutPost.data;
+const markdown = new MarkdownIt();
 ---
-<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
-        </div>
+<MainGridLayout title={i18n(I18nKey.about)} description="About Kirsten Hunter: developer advocate, speaker, teacher and author of Irresistible APIs">
+    <Hero kicker={i18n(I18nKey.about)} title={title ?? i18n(I18nKey.about)} tagline={tagline}>
+        <CtaButton slot="actions" variant="solid" href={PORTFOLIO_URL} label="Portfolio" icon="material-symbols:grid-view-outline" />
+        <CtaButton slot="actions" variant="ghost" href={RESUME_URL} label="Resume" icon="material-symbols:description-outline" />
+    </Hero>
+
+    <div class="card-base px-6 md:px-9 py-6 mb-4">
+        <Markdown class="mt-2">
+            <Content />
+        </Markdown>
     </div>
+
+    {highlights.length > 0 && <div data-pagefind-body class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+        {highlights.map((highlight) => (
+            <div class="card-base p-5 flex gap-4">
+                <div class="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center bg-[var(--btn-regular-bg)] text-[var(--btn-content)] transition">
+                    <Icon name={highlight.icon} class="text-[1.75rem]" />
+                </div>
+                <div>
+                    <div class="font-bold text-lg text-90">{highlight.title}</div>
+                    <div class="text-75">{highlight.text}</div>
+                </div>
+            </div>
+        ))}
+    </div>}
+
+    {testimonials.length > 0 && <>
+        <SectionHeading id="recommendations" title="What people say">
+            Recommendations from colleagues, partners and community members on
+            <a href="https://www.linkedin.com/in/synedra/details/recommendations/" target="_blank" rel="noopener">LinkedIn</a>.
+        </SectionHeading>
+        <div data-pagefind-body class="card-base px-6 md:px-9 py-2 mb-4">
+            <table class="w-full text-left">
+                <thead class="hidden md:table-header-group">
+                    <tr class="text-sm uppercase tracking-wide text-50">
+                        <th scope="col" class="py-3 pr-6 font-bold">Who</th>
+                        <th scope="col" class="py-3 font-bold">What they said</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {testimonials.map((testimonial) => (
+                        <tr class="block md:table-row border-t border-dashed border-black/10 dark:border-white/15 first:border-t-0 md:first:border-t">
+                            <th scope="row" class="block md:table-cell md:w-48 align-top pt-5 md:pb-5 md:pr-6 font-normal">
+                                <div class="font-bold text-90">{testimonial.name}</div>
+                                <div class="text-sm text-50">{testimonial.role}</div>
+                            </th>
+                            <td class="block md:table-cell align-top pt-2 md:pt-5 pb-5 text-75 leading-relaxed [&_p+p]:mt-3 [&_a]:font-medium [&_a]:text-[var(--primary)]"
+                                set:html={markdown.render(testimonial.quote)}></td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </>}
 </MainGridLayout>

@@ -1,0 +1,45 @@
+---
+import CtaButton from "../components/career/CtaButton.astro";
+import Hero from "../components/career/Hero.astro";
+import SectionHeading from "../components/career/SectionHeading.astro";
+import WorkCard from "../components/career/WorkCard.astro";
+import PostPage from "../components/PostPage.astro";
+import { siteConfig } from "../config";
+import {
+	PORTFOLIO_URL,
+	projects,
+	RESUME_URL,
+	talks,
+	writing,
+} from "../data/career";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { getSortedPosts } from "../utils/content-utils";
+
+const LATEST_POSTS = 3;
+
+const latestPosts = (await getSortedPosts()).slice(0, LATEST_POSTS);
+const favorites = [projects[0], writing[0], talks[0]];
+---
+<MainGridLayout>
+    <Hero kicker={siteConfig.title} title={`${siteConfig.subtitle}.`}
+          tagline="I'm Kirsten Hunter: developer advocate, author, speaker, and fearless builder of live demos. This is where I keep all of it."
+    >
+        <CtaButton slot="actions" variant="solid" href={PORTFOLIO_URL} label="Portfolio" icon="material-symbols:grid-view-outline" />
+        <CtaButton slot="actions" variant="ghost" href={RESUME_URL} label="Resume" icon="material-symbols:description-outline" />
+        <CtaButton slot="actions" variant="ghost" href="/about/" label="About me" icon="material-symbols:person-outline" />
+    </Hero>
+
+    <SectionHeading title="A few favorite things" />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {favorites.map((item) => <WorkCard item={item} />)}
+    </div>
+    <div class="flex mt-4 mx-6 md:mx-0">
+        <CtaButton href={PORTFOLIO_URL} label="See the whole portfolio" icon="material-symbols:arrow-forward-rounded" />
+    </div>
+
+    <SectionHeading title="Latest from the blog" />
+    <PostPage page={{ data: latestPosts }}></PostPage>
+    <div class="flex mx-6 md:mx-0">
+        <CtaButton href="/blog/" label="All the posts" icon="material-symbols:arrow-forward-rounded" />
+    </div>
+</MainGridLayout>

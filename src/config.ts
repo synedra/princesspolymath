@@ -42,16 +42,18 @@ export const siteConfig: SiteConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		LinkPreset.Archive,
-		LinkPreset.About,
+		{
+			name: "Blog",
+			url: "/blog/",
+		},
 		{
 			name: "Portfolio",
 			url: "/kirstens-project-portfolio/",
 		},
+		LinkPreset.About,
 		{
-			name: "GitHub",
-			url: "https://github.com/synedra", // Internal links should not include the base path, as it is automatically added
-			external: true, // Show an external link icon and will open in a new tab
+			name: "Resume",
+			url: "/resume/",
 		},
 	],
 };

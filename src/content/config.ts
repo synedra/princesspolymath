@@ -20,7 +20,30 @@ const postsCollection = defineCollection({
 	}),
 });
 const specCollection = defineCollection({
-	schema: z.object({}),
+	schema: z.object({
+		title: z.string().optional(),
+		tagline: z.string().optional(),
+		highlights: z
+			.array(
+				z.object({
+					icon: z.string(),
+					title: z.string(),
+					text: z.string(),
+				}),
+			)
+			.optional()
+			.default([]),
+		testimonials: z
+			.array(
+				z.object({
+					name: z.string(),
+					role: z.string(),
+					quote: z.string(),
+				}),
+			)
+			.optional()
+			.default([]),
+	}),
 });
 export const collections = {
 	posts: postsCollection,

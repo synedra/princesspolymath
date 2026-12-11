@@ -1,0 +1,43 @@
+---
+import { Icon } from "astro-icon/components";
+import type { WorkItem } from "../../data/career";
+import { url } from "../../utils/url-utils";
+import ImageWrapper from "../misc/ImageWrapper.astro";
+
+interface Props {
+	item: WorkItem;
+	// Spans both columns of a two-column grid, with the cover beside the text
+	wide?: boolean;
+}
+
+const { item, wide = false } = Astro.props;
+const isExternal = (href: string) => /^https?:/.test(href);
+
+const iconCover =
+	"background: linear-gradient(135deg, oklch(0.62 0.16 var(--hue)), oklch(0.54 0.18 calc(var(--hue) + 45)))";
+---
+<article id={item.id} class:list={["card-base flex flex-col scroll-mt-4", {"md:col-span-2 md:flex-row": wide}]}>
+    <div class:list={["relative h-44 shrink-0", {"md:h-auto md:min-h-[15rem] md:w-1/2": wide}]}>
+        {item.image
+            ? <div class="absolute inset-0"><ImageWrapper src={item.image} alt="" position={item.imagePosition} class="w-full h-full"></ImageWrapper></div>
+            : <div class="absolute inset-0 flex items-center justify-center" style={iconCover}>
+                <Icon name={item.icon || "material-symbols:code-rounded"} class="text-[5rem] text-white/90" />
+            </div>
+        }
+    </div>
+    <div class:list={["flex flex-col grow px-6 py-5", {"md:justify-center": wide}]}>
+        {item.tag && <div class="uppercase tracking-wide text-xs font-bold text-[var(--btn-content)] mb-1">{item.tag}</div>}
+        <h3 class="font-bold text-xl text-90 mb-2">{item.title}</h3>
+        <p class:list={["text-75", {"grow": !wide}]}>{item.description}</p>
+        {item.links.length > 0 && <div class="flex flex-wrap gap-x-5 gap-y-2 mt-4">
+            {item.links.map((link) => (
+                <a href={isExternal(link.url) ? link.url : url(link.url)} target={isExternal(link.url) ? "_blank" : null} rel={isExternal(link.url) ? "noopener" : null}
+                   class="inline-flex items-center gap-1 font-bold text-[var(--primary)] hover:text-[var(--title-active)]"
+                >
+                    {link.label}
+                    <Icon name={isExternal(link.url) ? "material-symbols:open-in-new-rounded" : "material-symbols:arrow-forward-rounded"} class="text-[1rem]" />
+                </a>
+            ))}
+        </div>}
+    </div>
+</article>

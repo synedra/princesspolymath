@@ -1,0 +1,26 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+	kicker?: string;
+	title: string;
+	tagline?: string;
+}
+
+const { kicker, title, tagline } = Astro.props;
+
+const gradient =
+	"background: linear-gradient(135deg, oklch(0.48 0.2 var(--hue)), oklch(0.42 0.2 calc(var(--hue) + 45)))";
+---
+<section class="relative overflow-hidden rounded-[var(--radius-large)] px-6 md:px-9 py-8 md:py-10 mb-4 text-white" style={gradient}>
+    <Icon name="fa6-solid:dice-d20" class="absolute -right-8 -bottom-10 text-[13rem] text-white/10 rotate-12 pointer-events-none" />
+    <div class="relative">
+        {kicker && <div class="uppercase tracking-widest text-xs font-bold text-white/70 mb-2">{kicker}</div>}
+        <h1 class="text-3xl md:text-4xl font-bold mb-3">{title}</h1>
+        {tagline && <p class="text-lg text-white/90 max-w-2xl">{tagline}</p>}
+        <slot />
+        <div class="flex flex-wrap gap-3 mt-6">
+            <slot name="actions" />
+        </div>
+    </div>
+</section>

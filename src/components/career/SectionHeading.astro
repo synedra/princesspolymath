@@ -1,0 +1,14 @@
+---
+interface Props {
+	id?: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+---
+<div id={id} class="mt-8 mb-4 mx-6 md:mx-2 scroll-mt-4">
+    <h2 class="relative pl-4 font-bold text-2xl text-90
+        before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)]
+        before:absolute before:left-0 before:top-[7px]">{title}</h2>
+    {Astro.slots.has("default") && <p class="text-75 mt-2 [&_a]:font-medium [&_a]:text-[var(--primary)]"><slot /></p>}
+</div>

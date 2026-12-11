@@ -1,25 +1,49 @@
 ---
-
-import { getEntry, render } from "astro:content";
-import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
+import CtaButton from "../components/career/CtaButton.astro";
+import Hero from "../components/career/Hero.astro";
+import SectionHeading from "../components/career/SectionHeading.astro";
+import SkillChips from "../components/career/SkillChips.astro";
+import WorkCard from "../components/career/WorkCard.astro";
+import {
+	conferences,
+	projects,
+	RESUME_URL,
+	talks,
+	writing,
+} from "../data/career";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
 
-const portfolioPost = await getEntry("spec", "portfolio");
-
-if (!portfolioPost) {
-	throw new Error("Portfolio page content not found");
-}
-
-const { Content } = await render(portfolioPost);
+// An odd number of cards leaves a gap in the two-column grid, so the first one goes wide
+const leadsWide = (items: unknown[], index: number) =>
+	index === 0 && items.length % 2 === 1;
 ---
-<MainGridLayout title="Portfolio" description="Kirsten Hunter — projects, developer relations work, teaching and talks">
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
+<MainGridLayout title="Portfolio" description="Kirsten Hunter's portfolio: projects, writing, teaching and talks">
+    <Hero kicker="Portfolio" title="Things I've built, written and taught"
+          tagline="Sample apps, tutorials, courses, a book and a couple of Rube Goldberg machines. Go ahead and click on things."
+    >
+        <CtaButton slot="actions" variant="solid" href={RESUME_URL} label="Resume" icon="material-symbols:description-outline" />
+        <CtaButton slot="actions" variant="ghost" href="https://github.com/synedra" label="GitHub" icon="fa6-brands:github" />
+    </Hero>
+
+    <div data-pagefind-body>
+        <SectionHeading id="projects" title="Featured projects" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {projects.map((item, index) => <WorkCard item={item} wide={leadsWide(projects, index)} />)}
         </div>
+
+        <SectionHeading id="writing" title="Writing and teaching" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {writing.map((item, index) => <WorkCard item={item} wide={leadsWide(writing, index)} />)}
+        </div>
+
+        <SectionHeading id="talks" title="Talks">
+            I've spoken at {conferences}. A few favorites:
+        </SectionHeading>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {talks.map((item, index) => <WorkCard item={item} wide={leadsWide(talks, index)} />)}
+        </div>
+
+        <SectionHeading id="tools" title="Languages and tools" />
+        <SkillChips />
     </div>
 </MainGridLayout>

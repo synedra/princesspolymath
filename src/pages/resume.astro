@@ -1,0 +1,77 @@
+---
+import CtaButton from "../components/career/CtaButton.astro";
+import Hero from "../components/career/Hero.astro";
+import SectionHeading from "../components/career/SectionHeading.astro";
+import SkillChips from "../components/career/SkillChips.astro";
+import {
+	conferences,
+	earlierRoles,
+	experience,
+	PORTFOLIO_URL,
+	resumeSummary,
+} from "../data/career";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+
+const linkClass = "font-medium text-[var(--primary)] hover:underline";
+---
+<MainGridLayout title="Resume" description="Kirsten Hunter's resume: developer relations, developer experience and developer education">
+    <Hero kicker="Resume" title="Kirsten Hunter"
+          tagline="Developer relations, developer experience and developer education. Santa Cruz, California."
+    >
+        <CtaButton slot="actions" variant="solid" href={PORTFOLIO_URL} label="Portfolio" icon="material-symbols:grid-view-outline" />
+        <CtaButton slot="actions" variant="ghost" href="https://www.linkedin.com/in/synedra" label="LinkedIn" icon="fa6-brands:linkedin" />
+        <CtaButton slot="actions" variant="ghost" href="https://github.com/synedra" label="GitHub" icon="fa6-brands:github" />
+    </Hero>
+
+    <div data-pagefind-body>
+        <div class="card-base px-6 md:px-9 py-6 mb-4 text-75 leading-relaxed">
+            <p>{resumeSummary}</p>
+            <p class="mt-3">
+                This page is the short version. The things I actually built, wrote and taught are in my
+                <a class={linkClass} href={url(PORTFOLIO_URL)}>portfolio</a>, and each job below links to the work that came out of it.
+            </p>
+        </div>
+
+        <SectionHeading id="experience" title="Experience" />
+        {experience.map((role) => (
+            <div class="card-base px-6 md:px-9 py-6 mb-4">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 class="font-bold text-xl text-90">{role.title}, <span class="text-[var(--primary)]">{role.company}</span></h3>
+                    <div class="text-sm font-bold text-50 whitespace-nowrap">{role.dates}</div>
+                </div>
+                <ul class="list-disc pl-5 mt-3 space-y-1.5 text-75 marker:text-[var(--primary)]">
+                    {role.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+                {role.samples.length > 0 && <div class="flex flex-wrap items-center gap-2 mt-4">
+                    <span class="text-sm font-bold text-50 mr-1">See the work</span>
+                    {role.samples.map((sample) => (
+                        <a href={url(sample.url)} class="rounded-lg px-3 py-1 text-sm font-medium transition bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] active:bg-[var(--btn-regular-bg-active)] text-[var(--btn-content)] dark:text-white/75">{sample.label}</a>
+                    ))}
+                </div>}
+            </div>
+        ))}
+
+        <div class="card-base px-6 md:px-9 py-6 mb-4">
+            <h3 class="font-bold text-xl text-90">Before that</h3>
+            <ul class="list-disc pl-5 mt-3 space-y-1.5 text-75 marker:text-[var(--primary)]">
+                {earlierRoles.map((role) => (
+                    <li><span class="font-bold text-90">{role.company}</span>{role.note && `: ${role.note}`}</li>
+                ))}
+            </ul>
+        </div>
+
+        <SectionHeading id="skills" title="Skills" />
+        <SkillChips />
+
+        <SectionHeading id="more" title="Writing, teaching and speaking" />
+        <div class="card-base px-6 md:px-9 py-6 mb-4">
+            <ul class="list-disc pl-5 space-y-1.5 text-75 marker:text-[var(--primary)]">
+                <li><span class="font-bold text-90">Book:</span> <a class={linkClass} href={url(`${PORTFOLIO_URL}#irresistible-apis`)}><em>Irresistible APIs</em></a>, published by Manning.</li>
+                <li><span class="font-bold text-90">Courses:</span> several <a class={linkClass} href={url(`${PORTFOLIO_URL}#linkedin-learning`)}>LinkedIn Learning courses</a>, including GenAI and Vector Search.</li>
+                <li><span class="font-bold text-90">Speaking:</span> {conferences}. A few favorites are in the <a class={linkClass} href={url(`${PORTFOLIO_URL}#talks`)}>portfolio</a>.</li>
+                <li><span class="font-bold text-90">Recommendations:</span> what the people I've worked with say is on my <a class={linkClass} href={url("/about/#recommendations")}>About page</a>.</li>
+            </ul>
+        </div>
+    </div>
+</MainGridLayout>
