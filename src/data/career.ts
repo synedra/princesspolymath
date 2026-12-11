@@ -47,7 +47,7 @@ export const projects: WorkItem[] = [
 		tag: "Side project",
 		image: "assets/images/workday-oauth-hero.png",
 		description:
-			'A web app for finding movies, TV shows and board games by stacking filters on top of each other. I added "Login with Workday" using OAuth 2.0 with PKCE, and wrote up what I learned.',
+			"A web app for finding movies, TV shows, board games and books with stacked filters, vector search and a chatbot. It was written entirely with Claude Code: I showed Claude a quick video of how the app should work and had a working version in an hour.",
 		links: [
 			{ label: "Try The Intersect", url: "https://theintersect.netlify.app" },
 			{
@@ -358,6 +358,17 @@ export const skillGroups: SkillGroup[] = [
 			"Go",
 			"Ruby",
 			"Perl (no, really)",
+		],
+	},
+	{
+		name: "Agentic coding",
+		skills: [
+			"Claude Code",
+			"GitHub Copilot",
+			"Cursor",
+			"OpenAI Codex CLI",
+			"Gemini CLI",
+			"Kilo Code",
 		],
 	},
 	{

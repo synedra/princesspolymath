@@ -95,9 +95,17 @@ That last sentence is the one I care about the most. I don't want the model tell
 
 ## My Intersect
 
-If you log in (with your TMDB account, you get your own little corner of the app. You can keep a watchlist for movies and shows, a wishlist for board games and a want-to-read list for books, and you can rate things. If you already have ratings and a watchlist over on TMDB you can import those, so you don't have to start from scratch.
+If you log in with your TMDB account, you get your own little corner of the app. You can keep a watchlist for movies and shows, a wishlist for board games and a want-to-read list for books, and you can rate things. If you already have ratings and a watchlist over on TMDB you can import those, so you don't have to start from scratch.
 
 Once you've rated or saved a few things you get a "Recommended for you" list, and guess what? It's vectors again. Everything you rated highly pulls your taste in one direction, and everything you didn't like pushes it away (about half as hard). What comes out is one embedding that represents *you*, and I search with that. It even tells you why it picked each thing, like "Because you liked Sleepless in Seattle."
+
+## How it got built
+
+Ok, I've been holding out on you. I didn't type any of this in by hand – The Intersect was written entirely with [Claude Code](https://claude.com/product/claude-code). I showed Claude a quick movie of how the app should work, and I had a working version in an hour.
+
+An hour!
+
+It's grown a lot since then, but it all started with that one hour.
 
 ## What's in the box
 

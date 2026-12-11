@@ -64,9 +64,10 @@ const linkClass = "font-medium text-[var(--primary)] hover:underline";
         <SectionHeading id="skills" title="Skills" />
         <SkillChips />
 
-        <SectionHeading id="more" title="Writing, teaching and speaking" />
+        <SectionHeading id="more" title="Projects, writing, teaching and speaking" />
         <div class="card-base px-6 md:px-9 py-6 mb-4">
             <ul class="list-disc pl-5 space-y-1.5 text-75 marker:text-[var(--primary)]">
+                <li><span class="font-bold text-90">Agentic coding:</span> <a class={linkClass} href={url(`${PORTFOLIO_URL}#the-intersect`)}>The Intersect</a> was written entirely with Claude Code. I showed Claude a quick video of how the app should work and had a working version in an hour. I also build with GitHub Copilot, Cursor, OpenAI Codex CLI, Gemini CLI and Kilo Code.</li>
                 <li><span class="font-bold text-90">Book:</span> <a class={linkClass} href={url(`${PORTFOLIO_URL}#irresistible-apis`)}><em>Irresistible APIs</em></a>, published by Manning.</li>
                 <li><span class="font-bold text-90">Courses:</span> several <a class={linkClass} href={url(`${PORTFOLIO_URL}#linkedin-learning`)}>LinkedIn Learning courses</a>, including GenAI and Vector Search.</li>
                 <li><span class="font-bold text-90">Speaking:</span> {conferences}. A few favorites are in the <a class={linkClass} href={url(`${PORTFOLIO_URL}#talks`)}>portfolio</a>.</li>
